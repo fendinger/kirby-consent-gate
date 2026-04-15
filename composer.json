@@ -1,0 +1,28 @@
+{
+  "name": "fendinger/kirby-consent-gate",
+  "description": "GDPR compliant external content blocker for Kirby CMS",
+  "version": "1.0.0",
+  "type": "kirby-plugin",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Jens Fendinger",
+      "email": "jens@fendinger.de",
+      "homepage": "https://fendinger.de"
+    }
+  ],
+  "homepage": "https://github.com/fendinger/kirby-consent-gate",
+  "keywords": [
+    "kirby",
+    "kirby-plugin",
+    "gdpr",
+    "consent",
+    "privacy",
+    "cookie",
+    "iframe",
+    "embed"
+  ],
+  "require": {
+    "getkirby/cms": "^5.0"
+  }
+}
