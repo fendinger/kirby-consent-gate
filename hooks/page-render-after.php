@@ -12,9 +12,9 @@ return function (string $contentType, array $data, string $html, Kirby\Cms\Page 
   $pluginRoot = dirname(__DIR__);
   $assets = '';
   if (option('fendinger.consent-gate.style') === 'css') {
-    $assets .= '<style>' . file_get_contents($pluginRoot . '/index.css') . '</style>';
+    $assets .= '<style>' . file_get_contents($pluginRoot . '/assets/css/privacy.css') . '</style>';
   }
-  $inject = snippet('plugin/consent-gate/modal', [], true) . snippet('plugin/consent-gate/banner', [], true) . '<script>' . file_get_contents($pluginRoot . '/index.js') . '</script>';
+  $inject = snippet('plugin/consent-gate/modal', [], true) . snippet('plugin/consent-gate/banner', [], true) . '<script>' . file_get_contents($pluginRoot . '/assets/js/privacy.js') . '</script>';
   $html = str_replace('</head>', $assets . '</head>', $html);
   $html = str_replace('</body>', $inject . '</body>', $html);
   return $html;
