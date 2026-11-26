@@ -176,12 +176,10 @@ The plugin hooks into Kirby's `page.render:after` event. Non-HTML responses, inc
 The vendor registry stays in sync automatically through the following hooks:
 
 - **`page.render:after`** — on every frontend visit, detected vendors for that page are written to the registry
-- **`page.create:after`** — newly created pages are rendered immediately so their vendors get registered right away
-- **`page.update:after`** — updated pages are re-rendered so their registry entry reflects the latest content
-- **`page.changeSlug:after`** — the old page ID is removed from the registry and the page is re-rendered under its new ID
 - **`page.delete:after`** — the deleted page's entry is removed from the registry
+- **`page.changeSlug:after`** — the old page ID is removed from the registry. The page is registered again the next time it is rendered on the frontend
 
-Because creating, updating or renaming a page triggers a full render inside the Panel request, saving may take slightly longer on very heavy pages.
+Creating, updating or renaming a page in the Panel does not render the template. A template can call `go()`, which exits the current request, and that would redirect the Panel to the frontend. Vendors of a new or edited page are registered on the next frontend visit, or via the manual crawl below.
 
 ### Manual crawl
 

@@ -207,17 +207,17 @@ Kirby::plugin('fendinger/consent-gate', [
   'hooks' => [
     'page.render:after' => include(__DIR__ . '/hooks/page-render-after.php'),
     'page.create:after' => function ($page) {
-      try { $page->render(); } catch (\Throwable $e) {}
+      Fendinger\ConsentGate::renderForRegistry($page);
     },
     'page.update:after' => function ($newPage, $oldPage) {
-      try { $newPage->render(); } catch (\Throwable $e) {}
+      Fendinger\ConsentGate::renderForRegistry($newPage);
     },
     'page.delete:after' => function ($status, $page) {
       Fendinger\ConsentGate::unregisterPage($page->id());
     },
     'page.changeSlug:after' => function ($newPage, $oldPage) {
       Fendinger\ConsentGate::unregisterPage($oldPage->id());
-      try { $newPage->render(); } catch (\Throwable $e) {}
+      Fendinger\ConsentGate::renderForRegistry($newPage);
     },
   ],
   'routes' => [

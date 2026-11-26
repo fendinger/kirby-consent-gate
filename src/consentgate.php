@@ -249,6 +249,39 @@ class ConsentGate
 	}
 
 	/**
+	 * Render a page so its vendors are registered.
+	 * Skipped for Panel and API requests: a template that calls go()
+	 * exits the whole request and would redirect the Panel.
+	 */
+	public static function renderForRegistry(\Kirby\Cms\Page $page): void
+	{
+		if (self::isBackendRequest() === true) {
+			return;
+		}
+
+		try {
+			$page->render();
+		} catch (\Throwable $e) {
+		}
+	}
+
+	/**
+	 * Whether the current request is the Panel or the API.
+	 */
+	private static function isBackendRequest(): bool
+	{
+		$kirby = kirby();
+		$path  = $kirby->path();
+		$api   = trim($kirby->option('api.slug', 'api'), '/');
+		$panel = trim($kirby->option('panel.slug', 'panel'), '/');
+
+		return $path === $api
+			|| str_starts_with($path, $api . '/')
+			|| $path === $panel
+			|| str_starts_with($path, $panel . '/');
+	}
+
+	/**
 	 * Remove a page from the vendor registry (e.g. on delete or slug change).
 	 */
 	public static function unregisterPage(string $pageId): void
