@@ -220,8 +220,11 @@ class ConsentGate
 	 * Register detected vendors for a page.
 	 * Uses the page's modified timestamp to detect stale entries.
 	 */
-	public static function registerVendors(string $pageId, int $modified, array $vendors): void
+	public static function registerVendors(string $pageId, int|string|false|null $modified, array $vendors): void
 	{
+		// Page::modified() is int|string|false|null on Kirby 5 and 6.
+		$modified = is_numeric($modified) ? (int)$modified : 0;
+
 		$registry = self::readRegistry();
 		$entry = $registry[$pageId] ?? null;
 

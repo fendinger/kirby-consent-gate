@@ -10,6 +10,11 @@ This plugin does not use cookies. Consent is stored in the browser's local stora
 
 > This is the successor to [kirby3-consent-gate](https://github.com/fendinger/kirby3-consent-gate), completely rewritten for modern Kirby versions.
 
+## Requirements
+
+- Kirby 5 or Kirby 6
+- PHP 8.2 or newer (Kirby 6 requires PHP 8.3 or newer)
+
 ## How It Works
 
 1. **HTML Parser** scans the rendered page for external `<iframe>`, `<script>`, `<embed>` and `<object>` elements
@@ -156,7 +161,7 @@ Add or override vendor configurations:
 
 ## How the Parser Works
 
-The plugin hooks into Kirby's `page.render:after` event and processes the HTML in two steps:
+The plugin hooks into Kirby's `page.render:after` event. Non-HTML responses, including content representations and content negotiated via the `Accept` header, are returned unchanged. HTML is processed in two steps:
 
 1. **Compound embeds** are detected first via regex patterns (e.g. Twitter's `<blockquote>` + `<script>` combo) and wrapped in a gate
 2. **Individual elements** are parsed with PHP's `DOMDocument`. For each `<iframe>`, `<script>`, `<embed>` or `<object>` with an external URL:
